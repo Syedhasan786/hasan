@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0b2e 0%, #4a1942 50%, #8e2de2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* Floating Balloons Background */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 50px;
+            background: rgba(255, 107, 157, 0.6);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: floatUp 15s linear infinite;
+            z-index: 1;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Intro Screen */
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 11, 46, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .intro-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .gift-box {
+            font-size: 5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.8));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .click-text {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Main 3D Card */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 90vw;
+            text-align: center;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            transform: translateZ(50px);
+            opacity: 0;
+            animation: cardEntry 1.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes cardEntry {
+            from { opacity: 0; transform: translateZ(50px) scale(0.8) rotateX(20deg); }
+            to { opacity: 1; transform: translateZ(50px) scale(1) rotateX(0deg); }
+        }
+
+        .crown {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ffd700;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .subtitle {
+            color: #ffb6c1;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* Typewriter Message */
+        .message-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            min-height: 120px;
+            border-left: 4px solid #ff6b9d;
+        }
+
+        .typewriter-text {
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: #ff6b9d;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Interactive Button */
+        .wish-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .wish-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .wish-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.6s;
+        }
+
+        .wish-btn:hover::after {
+            left: 100%;
+        }
+
+        /* Canvas for Confetti */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Photo Placeholder (Optional) */
+        .photo-frame {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #ffd700;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #ff6b9d, 0 0 20px #ff6b9d; }
+            to { box-shadow: 0 0 20px #ffd700, 0 0 30px #ffd700; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .birthday-card { padding: 30px 20px; }
+            .typewriter-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Balloons (Generated by JS) -->
+    <div id="balloons-container"></div>
+
+    <!-- Intro Screen -->
+    <div class="intro-screen" id="intro">
+        <div class="gift-box" onclick="openGift()">🎁</div>
+        <div class="click-text">Tap to Open Your Surprise</div>
+    </div>
+
+    <!-- Main 3D Card -->
+    <div class="card-container" id="cardContainer">
+        <div class="birthday-card">
+            <div class="photo-frame">👑</div>
+            <div class="crown">✨</div>
+            <h1>Happy Birthday!</h1>
+            <div class="subtitle">To my beautiful Wife & my eternal Girlfriend</div>
+            
+            <div class="message-box">
+                <div class="typewriter-text" id="typewriter"></div>
+                <span class="cursor" id="cursor"></span>
+            </div>
+
+            <button class="wish-btn" onclick="makeWish()">🎂 Make a Wish & Click Me!</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Generate Floating Balloons
+        function createBalloons() {
+            const container = document.getElementById('balloons-container');
+            const colors = ['rgba(255, 107, 157, 0.6)', 'rgba(255, 215, 0, 0.6)', 'rgba(196, 69, 105, 0.6)', 'rgba(255, 182, 193, 0.6)'];
+            
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                balloon.style.width = (Math.random() * 20 + 30) + 'px';
+                balloon.style.height = (Math.random() * 25 + 40) + 'px';
+                container.appendChild(balloon);
+            }
+        }
+
+        // 2. Open Gift Interaction
+        function openGift() {
+            document.getElementById('intro').classList.add('hidden');
+            startTypewriter();
+            triggerConfetti(100); // Initial small burst
+        }
+
+        // 3. Typewriter Effect
+        const message = "You are my wife, my girlfriend, my best friend, and my entire world. Every day with you feels like a beautiful dream I never want to wake up from. May this year bring you as much happiness, love, and magic as you bring into my life. I love you endlessly! ❤️";
+        let charIndex = 0;
+
+        function startTypewriter() {
+            const typewriterElement = document.getElementById('typewriter');
+            const cursor = document.getElementById('cursor');
+            
+            function type() {
+                if (charIndex < message.length) {
+                    typewriterElement.innerHTML += message.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, 50); // Typing speed
+                } else {
+                    cursor.style.display = 'none'; // Hide cursor when done
+                }
+            }
+            setTimeout(type, 1000); // Start after card animation
+        }
+
+        // 4. 3D Tilt Effect on Mouse Move
+        const cardContainer = document.getElementById('cardContainer');
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 768) { // Only on desktop
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                cardContainer.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            }
+        });
+
+        // Reset tilt on mouse leave
+        document.addEventListener('mouseleave', () => {
+            cardContainer.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // 5. Advanced Confetti Engine
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let confettiParticles = [];
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || -10;
+                this.size = Math.random() * 10 + 5;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = Math.random() * 4 - 2;
+                this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                if (this.y > canvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function triggerConfetti(amount, x, y) {
+            for (let i = 0; i < amount; i++) {
+                confettiParticles.push(new Particle(x, y));
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiParticles.forEach((particle, index) => {
+                particle.update();
+                particle.draw();
+                // Remove particles that fall off screen if not in continuous mode
+                if (particle.y > canvas.height + 10) {
+                    confettiParticles.splice(index, 1);
+                }
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // Start continuous light confetti
+        setInterval(() => {
+            if (confettiParticles.length < 150) {
+                triggerConfetti(2);
+            }
+        }, 100);
+
+        animateConfetti();
+
+        // 6. Make a Wish Button Interaction
+        function makeWish() {
+            // Massive confetti explosion from center
+            triggerConfetti(300, canvas.width / 2, canvas.height / 2);
+            
+            // Change button text temporarily
+            const btn = document.querySelector('.wish-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '🎉 Wish Granted! I Love You! 🎉';
+            btn.style.background = 'linear-gradient(45deg, #ffd700, #ff6b9d)';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = 'linear-gradient(45deg, #ff6b9d, #c44569)';
+            }, 3000);
+        }
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Initialize
+        createBalloons();
+    </script>
+</body>
+</html>
